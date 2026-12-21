@@ -1,0 +1,138 @@
+			<!doctype html>
+			<html lang="en">
+				<head>
+					<meta charset="utf-8">
+					<meta http-equiv="X-UA-Compatible" content="IE=edge">
+					<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+					<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+					<title>Recording Segments</title>
+
+					<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css" integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb" crossorigin="anonymous">
+
+					<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh" crossorigin="anonymous"></script>
+			<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ" crossorigin="anonymous"></script>
+
+					<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+
+					<!-- Vis JS Library Includes --> 
+
+					<script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+					<link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css" rel="stylesheet" type="text/css" />
+
+					 <!-- AutoBahn JS Library -->
+					<script src = "/static/js/autobahn.min.jgz"></script>
+					<script src = "/static/js/moment.js"> </script>
+
+
+					<script src = "/static/js/utilities.js"></script>
+					<script src = "/static/js/cookies.js"></script>
+
+
+					<script src = "/static/js/wamp/connect.js"> </script>
+					<script src = "/static/js/wamp/patient-recording-segments.js"> </script>
+				</head>
+	<style>
+	.container-fliud{
+		padding:20px;
+		border-radius:25px;
+		border:1.5px solid grey;
+		margin:10px;
+	}
+
+	.breadcrumb-item+.breadcrumb-item::before{
+		color:#ffffff;
+	}
+
+	</style>
+				<body>
+				<div class="container-fliud border-primary" >
+					
+					<div class="row">
+						<div class="col-sm-6">
+							<h1 class="display-5"> OSPP Platform </h1>
+						</div>
+						<div class="col-sm-6">
+							<div class="row">
+								<div class="col-sm-10 mt-2">
+									<p class = 'username-info float-right'> </strong> </p>
+								</div>
+								<div class="col-sm-2">
+									<button type="button" id="logout_from_wamp" class="btn btn-danger float-right">Logout</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<nav aria-label="breadcrumb" role="navigation" >
+  						<ol class="breadcrumb bg-primary"  >
+   						 <li class="breadcrumb-item"><a href="/home" class="text-white" >Home</a></li>
+   						 <li class="breadcrumb-item"><a href="/patients" class="patients-location text-white" ></a></li>
+   						 <li class="breadcrumb-item active"><a href="" class="text-white patient-name" ></a></li>
+ 					 	</ol>
+					</nav>
+
+					<div class="alerts mt-1">
+					</div>
+
+					<div id="recording_timeline" class = "mt-4 mb-4" >
+					</div>
+
+					<div class="row border border border-top-0 border-left-0 border-right-0 pb-2" style="border:2px solid grey;">
+						<div class="col-sm-12 clearfix">
+							<p class="h2"> <span class="patient-name"> </span> <span class="badge badge-primary segments-count text-white float-right"></span> </p>
+						</div>
+					</div>
+
+					<div class="row mt-3">
+						<div class="col-sm-3">
+							<p class="h5 mt-1" > <strong> Recording Segments </strong> </p>
+						</div>
+						<div class="col-sm-3">
+							
+							<div class="btn-group" data-toggle="buttons">
+									<p class="h5 mt-1 mr-3"> <strong> Type </strong> </p>
+  									<label class="btn btn-success active">
+   										 <input type="radio" class="type-option" name="options" id="type-1" autocomplete="off" checked> ECG
+  									</label>
+  									<label class="btn btn-success">
+    										<input type="radio" class="type-option" name="options" id="type-2" autocomplete="off"> ACC
+  									</label>
+ 
+							</div>
+						</div>
+						<div class="col-sm-6">
+							<div class="btn-group source-button-options" data-toggle="buttons">
+  							</div>
+						</div>
+					</div>
+					<!-- style="max-height:500px; overflow: auto;" --> 
+					<div id="recording-segments" class="row" style="max-height:600px; overflow: auto;">
+						<div class="col-sm-12" >
+							<table class="table table-bordered" >
+  								<thead>
+   									 <tr>
+      									<th scope="col">#</th>
+     									<th scope="col">Segment Start</th>
+      									<th scope="col">Segment End</th>
+      									<th scope="col">Duration</th>
+      									<th scope="col">Data Rate</th>
+      									<th scope="col">Type</th>
+      									<th scope="col">Action</th>
+    								</tr>
+ 								 </thead>
+ 								 <tbody class="segments-list"  >
+ 								 </tbody>
+ 								 </table>
+
+						</div>
+					</div>
+
+					<div class="row mt-3" >
+						<div class="col-sm-12 border border-bottom-0 border-left-0 border-right-0 border-secondary pt-2">
+							<span class="badge badge-primary active_session_id float-left"> </span>
+							<span class="badge badge-primary active_sessions_count float-right"> </span>
+						</div>
+					</div>
+
+				</body>
+			</html>

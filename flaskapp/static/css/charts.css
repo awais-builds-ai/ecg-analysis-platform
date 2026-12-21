@@ -1,0 +1,124 @@
+.axis path {
+    fill: none;
+    stroke: #555555;
+    shape-rendering: auto;
+}
+	
+.line {
+    fill: none;
+    stroke: red;
+    stroke-width: 2px;
+}
+
+.grid{
+  z-index:1;
+}
+.grid .tick {
+	stroke: lightgrey;
+	opacity: 0.3;
+  position: relative;
+  z-index:1;
+
+}
+.grid path {
+      stroke-width: 0px;
+}
+.graph .axis .tick line {
+            stroke: black;
+}
+.graph .axis .tick text {
+        fill: black;
+        font-size: 0.7em;
+ }
+
+.graph .axis .domain {
+        fill: none;
+        stroke: black;
+ }
+
+ .xlabel, .ylabel{
+    font-size:14px;
+    font-weight:bold;
+ }
+
+ .label-line{
+    stroke-width:2px;
+    fill:none;
+    stroke:green;
+ }
+
+.hrvellipse{
+  fill:none;
+  stroke:red;
+  stroke-width:3px;
+  /*z-index:4; */
+}
+.hrvline{
+  stroke-width:4px;
+  z-index:3;
+ }
+
+.hrvcircle{
+/*z-index:2; */
+}
+
+#ecg_signal_ch1, #ecg_signal_ch2{
+  width:100%;
+  height:auto;
+}
+
+.col-centered{
+  float:none;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+
+ .features-table{
+    width:480px;
+    min-width:480px;
+    height:441px;
+    min-height:441px;
+    border:1px solid black;
+    margin-left:40px;
+    border-bottom:0px;
+ }
+ .features-table .line{
+    width:480px;
+    height:39px;
+    border-bottom:1px solid black;
+ }
+ .features-table .header{
+    border-bottom:2px solid black;
+ }
+ 
+
+ .features-table .line .col1 , .features-table .line .col2{
+    float:left;
+    
+    height:40px;
+    text-align:left;
+    font-size:15.5px;
+ }
+
+ .features-table .line .col1{
+  font-weight:bold;
+ }
+
+ .features-table .line .col1{
+    border-right:2px solid black;
+    max-width:330px;
+    width:330px;
+ }
+ .features-table .line .col2{
+    width:148px;
+    max-width:148px;
+ }
+ .features-table .line span{
+    padding-top:8px;
+    display:block;
+    position:relative;
+    left:10px;
+ }
+
+ 

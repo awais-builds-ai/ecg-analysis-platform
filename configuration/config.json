@@ -1,0 +1,321 @@
+{
+  "version": 2,
+  "workers": [
+    {
+      "type": "router",
+      "options": {
+        "pythonpath": [
+          ".."
+        ]
+      },
+      "realms": [
+        {
+          "name": "ospp-engine",
+          "roles": [
+            {
+              "name": "anonymous",
+              "permissions": [
+                {
+                  "uri": "com.",
+                  "allow": {
+                    "call": true,
+                    "register": true,
+                    "publish": true,
+                    "subscribe": true
+                  },
+                  "disclose": {
+                    "caller": true,
+                    "publisher": true
+                  },
+                  "match": "prefix"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "transports": [
+        {
+          "type": "web",
+          "endpoint": {
+            "type": "tcp",
+            "port": 8000,
+            "interface": "127.0.0.1"
+          },
+          "paths": {
+            "/": {
+              "type": "wsgi",
+              "module": "flaskapp.server",
+              "object": "app"
+            },
+            "ws": {
+              "type": "websocket"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "container",
+      "options": {
+        "pythonpath": [
+          ".."
+        ]
+      },
+      "components": [
+        {
+          "type": "class",
+          "classname": "api.activate_interface.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "controllers.activate_configuration_software.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "segmentation.segment.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "utilities.hrvfeatures.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "utilities.compression.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "segmentation.beat_classification.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.afib_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.brad_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.extach_sebrad_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.paus_asys_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.svtach_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.vfib_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "arrhythmia_analysis_unit.vtach_vryt_events.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "st_wave_analysis_unit.spatial_shift.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "st_wave_analysis_unit.st_level_deviation.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "st_wave_analysis_unit.twave_inversion.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "qt_time_analysis_unit.qt_time_analysis.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        },
+        {
+          "type": "class",
+          "classname": "middleware.interface_api.session",
+          "realm": "ospp-engine",
+          "transport": {
+            "type": "websocket",
+            "endpoint": {
+              "type": "tcp",
+              "host": "127.0.0.1",
+              "port": 8000
+            },
+            "url": "ws://127.0.0.1:8000/ws"
+          }
+        }
+      ]
+    }
+  ]
+}

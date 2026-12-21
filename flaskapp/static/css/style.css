@@ -1,0 +1,123 @@
+
+body {
+    font-family:  sans-serif;
+    font-size: 8pt;
+    line-height: 12pt;
+    background: #ffffff;
+    color: #555555;
+}
+
+#header
+ {
+ 	font-weight:bold;
+ 	text-align:left;
+ 	padding-bottom:20px;
+ 	font-size:20px;
+ }
+
+ .docker{
+ 	width:1200px;
+ 	height:1500px;
+ 	
+ 	margin:0px auto;
+ 	padding-top:10px;
+
+ }
+
+ .button-container, .metadata-container{
+ 	margin-left:20px;
+
+ 	padding-bottom:10px;
+ 	margin-right:20px;
+ }
+ .button-container{
+ 	border-bottom:1px solid grey;
+ }
+
+.buttons{
+ 	margin-left:150px;
+ }
+
+ .button{
+ 	margin-left:20px;
+ }
+
+ .metadata-container{
+ 	font-size:12px;
+ 	padding-top:10px;
+ 	border-bottom:1px solid grey;
+ 	margin-bottom:10px;
+ }
+ .metadata{
+ 	margin-left:10px;
+ }
+ 
+ #device-resources{
+ 	margin-top:10px;
+ 	margin-left:15px;
+ 	width:150px;
+ }
+ 
+ .resource{
+ 	line-height:10px;
+ }
+ 
+ .message{
+ 	line-height:10px;
+ 	margin-left:20px;
+ 	font-size:15px;
+ }
+
+ .chart-container{
+ 	padding-top:10px;
+ }
+
+ #ecg_signal_ch1, #ecg_signal_ch2, #rr_interval_signal{
+ 	width:1120px;
+ 	height:230px;
+ }
+ #poincare_plot{
+ 	width:550px;
+ 	height:550px;
+ }
+
+ .channel1,.channel2,.RR, .poincareplot{
+ 	
+ 	height:250px;
+ 	min-height:250px;
+ 	margin-left:40px;
+ 	margin-right:40px;
+ 	margin-bottom:5px;
+ }
+
+  .channel1 .label, .channel2 .label, .RR .label,.poincareplot .label{
+ 	
+ 	margin-bottom:10px;
+ 	font-size: 16px;
+ 	width:52px;
+ 	line-height:-4px;
+ 	border-bottom:1px solid grey;
+ 	font-weight: bold;
+ 	display:block;
+ 	color:black;
+ }
+
+ .RR .label{
+ 	width:140px;
+ }
+
+ .poincareplot .label{
+ 	margin-left:250px;
+ 	width:105px;
+ }
+
+ .leftblock{
+ 	margin-top:60px;
+ 	width:500px;
+ }
+
+ .rightblock{
+ 	margin-top:30px;
+ 	margin-left:80px;
+ 	width:620px;
+ }

@@ -1,0 +1,194 @@
+			<!doctype html>
+			<html lang="en">
+				<head>
+					<meta charset="utf-8">
+					<meta http-equiv="X-UA-Compatible" content="IE=edge">
+					<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+					<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+					<title>Upload Data Requests</title>
+
+					<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css" integrity="sha384-PsH8R72JQ3SOdhVi3uxftmaW6Vc51MKb0q5P2rRUpPvrszuE4W1povHYgTpBfshb" crossorigin="anonymous">
+
+    				<link href="/static/fine_uploader/fine-uploader-new.css" rel="stylesheet">
+
+					<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh" crossorigin="anonymous"></script>
+			<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ" crossorigin="anonymous"></script>
+
+					<script src="https://cdn.jsdelivr.net/npm/js-cookie@2/src/js.cookie.min.js"></script>
+
+					 <script src="/static/fine_uploader/jquery.fine-uploader.js"></script>
+
+					 <!-- AutoBahn JS Library -->
+					<script src = "/static/js/autobahn.min.jgz"></script>
+					<script src = "/static/js/cookies.js"></script>
+
+					<script src = "/static/js/moment.js"> </script>
+
+					<script src = "/static/js/utilities.js"></script>
+
+					<script src = "/static/js/wamp/connect.js"> </script>
+					<Script src = "/static/js/wamp/upload-requests.js"> </script>
+
+		<!-- Fine Uploader Template --> 
+			<script type="text/template" id="qq-template-gallery">
+        <div class="qq-uploader-selector qq-uploader qq-gallery" qq-drop-area-text="Drop files here">
+            <div class="qq-total-progress-bar-container-selector qq-total-progress-bar-container">
+                <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-total-progress-bar-selector qq-progress-bar qq-total-progress-bar"></div>
+            </div>
+            <div class="qq-upload-drop-area-selector qq-upload-drop-area" qq-hide-dropzone>
+                <span class="qq-upload-drop-area-text-selector"></span>
+            </div>
+            <div class="qq-upload-button-selector qq-upload-button bg-primary" style="width:200px;">
+                <div>Select zipfile to upload</div>
+            </div>
+            <span class="qq-drop-processing-selector qq-drop-processing">
+                <span>Processing dropped files...</span>
+                <span class="qq-drop-processing-spinner-selector qq-drop-processing-spinner"></span>
+            </span>
+            <ul class="qq-upload-list-selector qq-upload-list" role="region" aria-live="polite" aria-relevant="additions removals">
+                <li>
+                    <span role="status" class="qq-upload-status-text-selector qq-upload-status-text"></span>
+                    <div class="qq-progress-bar-container-selector qq-progress-bar-container">
+                        <div role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="qq-progress-bar-selector qq-progress-bar"></div>
+                    </div>
+                    <span class="qq-upload-spinner-selector qq-upload-spinner"></span>
+                    <div class="qq-thumbnail-wrapper">
+                        <img class="qq-thumbnail-selector" qq-max-size="120" qq-server-scale>
+                    </div>
+                    <button type="button" class="qq-upload-cancel-selector qq-upload-cancel">X</button>
+                    <button type="button" class="qq-upload-retry-selector qq-upload-retry">
+                        <span class="qq-btn qq-retry-icon" aria-label="Retry"></span>
+                        Retry
+                    </button>
+
+                    <div class="qq-file-info">
+                        <div class="qq-file-name">
+                            <span class="qq-upload-file-selector qq-upload-file"></span>
+                            <span class="qq-edit-filename-icon-selector qq-edit-filename-icon" aria-label="Edit filename"></span>
+                        </div>
+                        <input class="qq-edit-filename-selector qq-edit-filename" tabindex="0" type="text">
+                        <span class="qq-upload-size-selector qq-upload-size"></span>
+                        <button type="button" class="qq-btn qq-upload-delete-selector qq-upload-delete">
+                            <span class="qq-btn qq-delete-icon" aria-label="Delete"></span>
+                        </button>
+                        <button type="button" class="qq-btn qq-upload-pause-selector qq-upload-pause">
+                            <span class="qq-btn qq-pause-icon" aria-label="Pause"></span>
+                        </button>
+                        <button type="button" class="qq-btn qq-upload-continue-selector qq-upload-continue">
+                            <span class="qq-btn qq-continue-icon" aria-label="Continue"></span>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+
+            <dialog class="qq-alert-dialog-selector">
+                <div class="qq-dialog-message-selector"></div>
+                <div class="qq-dialog-buttons">
+                    <button type="button" class="qq-cancel-button-selector">Close</button>
+                </div>
+            </dialog>
+
+            <dialog class="qq-confirm-dialog-selector">
+                <div class="qq-dialog-message-selector"></div>
+                <div class="qq-dialog-buttons">
+                    <button type="button" class="qq-cancel-button-selector">No</button>
+                    <button type="button" class="qq-ok-button-selector">Yes</button>
+                </div>
+            </dialog>
+
+            <dialog class="qq-prompt-dialog-selector">
+                <div class="qq-dialog-message-selector"></div>
+                <input type="text">
+                <div class="qq-dialog-buttons">
+                    <button type="button" class="qq-cancel-button-selector">Cancel</button>
+                    <button type="button" class="qq-ok-button-selector">Ok</button>
+                </div>
+            </dialog>
+        </div>
+    </script>
+
+				</head>
+	<style>
+	.container-fliud{
+		padding:20px;
+		border-radius:25px;
+		border:1.5px solid grey;
+		margin:10px;
+	}
+	.breadcrumb-item+.breadcrumb-item::before{
+		color:#ffffff;
+	}
+	
+	</style>
+				<body>
+				<div class="container-fliud border-primary" >
+					
+					<div class="row">
+						<div class="col-sm-6">
+							<h1 class="display-5"> OSPP Platform </h1>
+						</div>
+						<div class="col-sm-6">
+							<div class="row">
+								<div class="col-sm-10 mt-2">
+									<p class = 'username-info float-right'> </strong> </p>
+								</div>
+								<div class="col-sm-2">
+									<button type="button" id="logout_from_wamp" class="btn btn-danger float-right">Logout</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<nav aria-label="breadcrumb" role="navigation" >
+  						<ol class="breadcrumb bg-primary"  >
+   						 <li class="breadcrumb-item"><a href="/home" class="text-white" >Home</a></li>
+   						 <li class="breadcrumb-item active"><a href="" class="text-white" >Upload Requests</a></li>
+ 					 	</ol>
+					</nav>
+					
+					<div class="alerts mt-1">
+					</div>
+
+					<div class ="row" >
+						<div class="col-sm-12">
+							<p class="h3"> Upload </p>
+						</div>
+						<div class="col-sm-12" style="min-height:250px;">
+							<div id ="upload-file-container"></div>
+						</div>
+					</div>
+
+			
+					<div class="row border border border-top-0 border-left-0 border-right-0" style="border:2px solid grey">
+						<div class="col-sm-12">
+							<p class="h3">History </p>  
+						</div>
+						<div class="col-sm-12" >
+							<table class="table table-bordered" >
+  								<thead>
+   									 <tr>
+      									<th scope="col">#</th>
+     									<th scope="col">Request ID</th>
+      									<th scope="col">Status</th>
+      									<th scope="col">Submitted At</th>
+      									<th scope="col">Detail</th>
+    								</tr>
+ 								 </thead>
+ 								 <tbody class="requests-history"  >
+ 								 </tbody>
+ 								 </table>
+
+						</div>
+					</div>
+					
+					
+
+					<div class="row mt-3" >
+						<div class="col-sm-12 border border-bottom-0 border-left-0 border-right-0 border-secondary pt-2">
+							<span class="badge badge-primary active_session_id float-left"> </span>
+							<span class="badge badge-primary active_sessions_count float-right"> </span>
+						</div>
+					</div>
+
+				</body>
+			</html>

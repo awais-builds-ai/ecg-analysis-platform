@@ -1,6 +1,14 @@
-# OSPP
+# ECG Analysis Platform (OSPP)
 
-OSPP processes three-channel ECG recordings alongside accelerometer data. It separates recording import, signal processing and browser access into services that communicate over WAMP. The wavelet delineator in `segmentation/delineator.py` credits the Center for Machine Vision and Signal Analysis at the University of Oulu.
+OSPP is a distributed, real-time-capable biomedical signal processing platform for ECG analysis. It builds processing pipelines on demand for tasks such as arrhythmia detection and heart rate variability analysis. Components exchange data and results through the Web Application Messaging Protocol (WAMP).
+
+## Streaming and batch processing
+
+A session can accept incoming three-channel ECG samples or retrieve a stored recording segment by ID. For incoming samples, the segmentation component carries one second of signal into the next segment to help detect beats near the boundary. Batch workers process queued recordings and link ECG segments with accelerometer data.
+
+Crossbar routes messages and remote procedure calls between components. The architecture supports distributing components across hosts. The included configuration runs on a single machine, and neither multi-host operation nor end-to-end latency has been verified.
+
+The wavelet delineator in `segmentation/delineator.py` credits the Center for Machine Vision and Signal Analysis at the University of Oulu.
 
 The standalone demo runs on Python 3.12 without a database. The web interface and WAMP services can start locally. Login, queued imports and stored analysis require a compatible MySQL database. The schema and user records are outside this repository.
 

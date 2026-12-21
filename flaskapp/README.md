@@ -1,5 +1,10 @@
-# Fine Uploader Flask Traditional Example
+# OSPP web interface
 
+The Flask app serves the browser interface for [ECG Analysis Platform (OSPP)](../README.md), a distributed, real-time-capable biomedical signal processing platform. The browser uses WAMP to request analyses and receive results. Flask handles recording uploads.
+
+See the [local startup instructions](../README.md#start-the-local-services) to run Flask and Crossbar together. The notes below describe the original uploader example.
+
+## Fine Uploader Flask Traditional Example
 
 ## Supported Features
 - Chunking
